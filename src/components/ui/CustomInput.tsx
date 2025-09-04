@@ -6,13 +6,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import {
-    StyleSheet,
-    Text,
-    TextInput,
-    TextStyle,
-    TouchableOpacity,
-    View,
-    ViewStyle,
+  StyleSheet,
+  Text,
+  TextInput,
+  TextStyle,
+  TouchableOpacity,
+  View,
+  ViewStyle,
 } from 'react-native';
 import { BorderRadius, Colors, FontSizes, Spacing } from '../../utils/theme';
 
@@ -73,6 +73,7 @@ export const CustomInput: React.FC<CustomInputProps> = ({
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           editable={!disabled}
+          selectionColor={Colors.primary} // ✅ Added: selection cursor color matches design
         />
         {showPasswordToggle && secureTextEntry && (
           <TouchableOpacity
@@ -83,7 +84,7 @@ export const CustomInput: React.FC<CustomInputProps> = ({
             <Ionicons
               name={isPasswordVisible ? 'eye-off' : 'eye'}
               size={20}
-              color={Colors.textMuted}
+              color={Colors.textSecondary}
             />
           </TouchableOpacity>
         )}

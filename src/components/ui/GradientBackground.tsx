@@ -11,7 +11,7 @@ import { Gradients } from '../../utils/theme';
 interface GradientBackgroundProps {
   children: React.ReactNode;
   style?: ViewStyle;
-  colors?: string[];
+  colors?: readonly string[]; // Changed from string[] to readonly string[]
 }
 
 export const GradientBackground: React.FC<GradientBackgroundProps> = ({
@@ -21,7 +21,7 @@ export const GradientBackground: React.FC<GradientBackgroundProps> = ({
 }) => {
   return (
     <LinearGradient
-      colors={colors}
+      colors={colors as string[]} // Type assertion to resolve readonly array issue
       style={[styles.container, style]}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}

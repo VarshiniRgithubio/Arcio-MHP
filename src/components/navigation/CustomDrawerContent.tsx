@@ -76,6 +76,7 @@ export const CustomDrawerContent: React.FC<DrawerContentComponentProps> = (props
           </View>
 
           <View style={styles.menuSection}>
+            {/* FIXED: Icon spacing - moved closer to text */}
             <TouchableOpacity style={styles.menuItem} onPress={handleSupportUs}>
               <Ionicons name="heart" size={20} color={Colors.textSecondary} style={styles.menuIcon} />
               <Text style={styles.menuLabel}>Support Us</Text>
@@ -93,13 +94,14 @@ export const CustomDrawerContent: React.FC<DrawerContentComponentProps> = (props
           </View>
         </DrawerContentScrollView>
 
+        {/* FIXED: Log Out Button - aligned to right with red styling */}
         <View style={styles.footer}>
           <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
             <Text style={styles.logoutText}>Log Out</Text>
             <Ionicons
               name="log-out-outline"
               size={20}
-              color={Colors.primary}
+              color="#dc3545"
               style={styles.logoutIcon}
             />
           </TouchableOpacity>
@@ -182,8 +184,9 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     marginBottom: Spacing.xs,
   },
+  // CHANGE: Fixed icon spacing - reduced marginRight for closer alignment
   menuIcon: {
-    marginRight: Spacing.sm,
+    marginRight: Spacing.xs, // Changed from Spacing.sm to Spacing.xs for closer spacing
   },
   menuLabel: {
     fontSize: FontSizes.md,
@@ -195,10 +198,11 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: Colors.inputBorder,
   },
+  // CHANGE: Log out button - aligned to right
   logoutButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-end', // Changed from 'center' to 'flex-end' for right alignment
     paddingVertical: Spacing.md,
     paddingHorizontal: Spacing.md,
   },
@@ -207,7 +211,7 @@ const styles = StyleSheet.create({
   },
   logoutText: {
     fontSize: FontSizes.md,
-    color: Colors.primary,
+    color: '#dc3545', // Changed from Colors.primary to red (#dc3545)
     fontWeight: FontWeights.semibold,
   },
 });

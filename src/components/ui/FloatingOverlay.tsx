@@ -5,10 +5,10 @@
 
 import React from 'react';
 import {
-    Image,
-    StyleSheet,
-    TouchableOpacity,
-    View,
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { useOverlay } from '../../context/OverlayContext';
 import { BorderRadius, Colors } from '../../utils/theme';
@@ -61,11 +61,12 @@ const styles = StyleSheet.create({
     borderColor: Colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
-    opacity: 0.5,
+    
   },
   logoImage: {
     width: 50,
     height: 50,
     resizeMode: 'contain',
+    opacity: 0.5,
   },
 });

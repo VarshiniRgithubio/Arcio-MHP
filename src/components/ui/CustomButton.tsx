@@ -6,14 +6,14 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
 import {
-    ActivityIndicator,
-    StyleSheet,
-    Text,
-    TextStyle,
-    TouchableOpacity,
-    ViewStyle,
+  ActivityIndicator,
+  StyleSheet,
+  Text,
+  TextStyle,
+  TouchableOpacity,
+  ViewStyle,
 } from 'react-native';
-import { BorderRadius, Colors, FontSizes, FontWeights, Gradients, Spacing } from '../../utils/theme';
+import { BorderRadius, Colors, FontSizes, FontWeights, Spacing } from '../../utils/theme';
 
 interface CustomButtonProps {
   title: string;
@@ -64,7 +64,7 @@ export const CustomButton: React.FC<CustomButtonProps> = ({
         activeOpacity={0.8}
       >
         <LinearGradient
-          colors={disabled ? ['#666666', '#444444'] as const : Gradients.button}
+          colors={disabled ? ['#666666', '#444444'] as const : ['#FF3B30', '#FF453A']}
           style={getButtonStyle()}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}

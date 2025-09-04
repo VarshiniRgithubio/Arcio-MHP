@@ -1,27 +1,22 @@
-/**
- * Main Screen (Dashboard)
- * Home screen with world hosting features and world list
- */
-
 import { Ionicons } from '@expo/vector-icons';
 import { DrawerNavigationProp } from '@react-navigation/drawer';
-import { LinearGradient } from 'expo-linear-gradient';
 import React, { useEffect, useState } from 'react';
 import {
-    Image,
-    SafeAreaView,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Image,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
+import { CustomButton } from '../components/ui/CustomButton';
 import { FloatingOverlay } from '../components/ui/FloatingOverlay';
 import { GradientBackground } from '../components/ui/GradientBackground';
 import { WorldCard } from '../components/ui/WorldCard';
 import { DrawerParamList, World } from '../types';
-import { BorderRadius, Colors, FontSizes, FontWeights, Gradients, Spacing } from '../utils/theme';
+import { BorderRadius, Colors, FontSizes, FontWeights, Spacing } from '../utils/theme';
 
 type MainScreenNavigationProp = DrawerNavigationProp<DrawerParamList, 'Home'>;
 
@@ -122,21 +117,13 @@ export const MainScreen: React.FC<Props> = ({ navigation }) => {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollContent}
         >
-          {/* Host World Button */}
-          <TouchableOpacity
+          {/* FIXED: Host World Button - Changed to green using CustomButton */}
+          <CustomButton
+            title="HOST WORLD"
             onPress={handleHostWorld}
-            activeOpacity={0.8}
+            variant="success"
             style={styles.hostButton}
-          >
-            <LinearGradient
-              colors={Gradients.green}
-              style={styles.hostButtonGradient}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-            >
-              <Text style={styles.hostButtonText}>HOST WORLD</Text>
-            </LinearGradient>
-          </TouchableOpacity>
+          />
 
           {/* Search Bar */}
           <View style={styles.searchContainer}>
@@ -150,21 +137,14 @@ export const MainScreen: React.FC<Props> = ({ navigation }) => {
             />
           </View>
 
-          {/* Filter Section */}
+          {/* FIXED: Filter Section - Changed Versions button to dark gray */}
           <View style={styles.filterSection}>
-            <TouchableOpacity
+            <CustomButton
+              title="Versions"
               onPress={handleVersionsFilter}
-              activeOpacity={0.8}
-            >
-              <LinearGradient
-                colors={Gradients.darkGray}
-                style={styles.filterButton}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-              >
-                <Text style={styles.filterButtonText}>Versions</Text>
-              </LinearGradient>
-            </TouchableOpacity>
+              variant="secondary"
+              style={styles.filterButton}
+            />
           </View>
 
           {/* Worlds List */}
@@ -222,20 +202,6 @@ const styles = StyleSheet.create({
   hostButton: {
     marginBottom: Spacing.xl,
   },
-  hostButtonGradient: {
-    borderRadius: BorderRadius.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: Spacing.lg,
-    paddingHorizontal: Spacing.xl,
-    minHeight: 56,
-  },
-  hostButtonText: {
-    color: Colors.textPrimary,
-    fontWeight: FontWeights.semibold,
-    fontSize: FontSizes.lg,
-    textAlign: 'center',
-  },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -261,18 +227,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.lg,
   },
   filterButton: {
-    borderRadius: BorderRadius.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: Spacing.sm,
-    paddingHorizontal: Spacing.lg,
-    minHeight: 36,
-  },
-  filterButtonText: {
-    color: Colors.textPrimary,
-    fontWeight: FontWeights.semibold,
-    fontSize: FontSizes.sm,
-    textAlign: 'center',
+    minWidth: 100,
   },
   worldsSection: {
     flex: 1,

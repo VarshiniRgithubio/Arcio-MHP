@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
   },
   username: {
     fontSize: FontSizes.sm,
-    color: Colors.textSecondary,
+    color: Colors.textPrimary,
     fontWeight: FontWeights.medium,
   },
   usernameContainer: {
@@ -108,11 +108,11 @@ const styles = StyleSheet.create({
   },
   version: {
     fontSize: FontSizes.sm,
-    color: Colors.textSecondary,
+    color: '#8892b0',
   },
   playerCount: {
     fontSize: FontSizes.sm,
-    color: Colors.textSecondary,
+    color: '#8892b0',
     fontWeight: FontWeights.medium,
   },
 });

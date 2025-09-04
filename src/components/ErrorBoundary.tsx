@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
   },
   content: {
     alignItems: 'center',
-    maxWidth: 300,
+    maxWidth: 320,
   },
   title: {
     fontSize: FontSizes.xl,
@@ -116,6 +116,6 @@ const styles = StyleSheet.create({
     fontFamily: 'monospace',
   },
   retryButton: {
-    minWidth: 150,
+    minWidth: 160,
   },
 });

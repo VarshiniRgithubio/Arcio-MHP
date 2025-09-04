@@ -37,20 +37,15 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
   });
   const [errors, setErrors] = useState<Partial<LoginFormData>>({});
 
-  /**
-   * Update form field value
-   */
+  // Update form field value and clear errors
   const updateField = (field: keyof LoginFormData, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
-    // Clear error when user starts typing
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: undefined }));
     }
   };
 
-  /**
-   * Validate form inputs
-   */
+  // Validate inputs
   const validateForm = (): boolean => {
     const newErrors: Partial<LoginFormData> = {};
 
@@ -66,19 +61,18 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  /**
-   * Handle form submission
-   */
+  // Handle login submission
   const handleLogin = async () => {
-    if (!validateForm()) {
-      return;
-    }
+    if (!validateForm()) return;
 
     try {
       const success = await login(formData);
       if (success) {
-        // Navigation to main screen is handled by the navigation stack
-        navigation.navigate('Main');
+        // ✅ Navigate to MainScreen after successful login
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'Main' }],
+        });
       } else {
         Alert.alert('Login Failed', 'Invalid credentials. Please try again.');
       }
@@ -87,9 +81,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
     }
   };
 
-  /**
-   * Navigate to signup screen
-   */
+  // Navigate to signup
   const navigateToSignup = () => {
     navigation.navigate('Signup');
   };
@@ -146,7 +138,8 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
 
               <TouchableOpacity onPress={navigateToSignup}>
                 <Text style={styles.signupLink}>
-                  Don&apos;t have an Account? <Text style={styles.signupLinkBold}>Sign Up</Text>
+                  Don&apos;t have an Account?{' '}
+                  <Text style={styles.signupLinkBold}>Sign Up</Text>
                 </Text>
               </TouchableOpacity>
             </View>
@@ -182,13 +175,6 @@ const styles = StyleSheet.create({
     height: 60,
     alignSelf: 'center',
     marginBottom: Spacing.lg,
-  },
-  title: {
-    fontSize: FontSizes.xxl,
-    fontWeight: FontWeights.bold,
-    color: Colors.textPrimary,
-    textAlign: 'center',
-    marginBottom: Spacing.sm,
   },
   subtitle: {
     fontSize: FontSizes.md,
